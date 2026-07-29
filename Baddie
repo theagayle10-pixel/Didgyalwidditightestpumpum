@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lock In or Fumble</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0b0b0c;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #a1a1aa;
+            margin-bottom: 40px;
+        }
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+            width: 300px;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+        }
+        #lock-in {
+            background-color: #3b82f6;
+            color: white;
+        }
+        #lock-in:hover {
+            background-color: #2563eb;
+        }
+        #fumble {
+            background-color: #ef4444;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>You are about to fumble a baddie.</h1>
+    <p>Are you ready to lock in?</p>
+
+    <div class="btn-container">
+        <!-- Direct link to Google Maps Date Search -->
+        <a href="https://google.com" id="lock-in" class="btn">Lock In</a>
+        <button id="fumble" class="btn">Fumble</button>
+    </div>
+
+    <script>
+        const fumbleBtn = document.getElementById('fumble');
+
+        function moveButton() {
+            // Get screen bounds minus the button size so it stays on screen
+            const maxX = window.innerWidth - fumbleBtn.offsetWidth;
+            const maxY = window.innerHeight - fumbleBtn.offsetHeight;
+
+            // Generate completely random coordinates
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Teleport the button
+            fumbleBtn.style.left = randomX + 'px';
+            fumbleBtn.style.top = randomY + 'px';
+        }
+
+        // Triggers whenever the mouse moves over the button
+        fumbleBtn.addEventListener('mouseover', moveButton);
+        
+        // Triggers on mobile touch screens
+        fumbleBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+    </script>
+
+</body>
+</html>
